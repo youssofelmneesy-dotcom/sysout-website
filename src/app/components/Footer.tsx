@@ -1,12 +1,11 @@
 import { motion } from 'motion/react';
-import { Twitter, Linkedin, Github, Instagram, ArrowUp } from 'lucide-react';
+import { Facebook, Linkedin, Github, Instagram, ArrowUp } from 'lucide-react';
  
-// ⚠️ استبدل الروابط دي بروابط SYSOUT الحقيقية على كل platform لو مختلفة
 const socialLinks = [
-  { icon: Twitter, url: 'https://twitter.com/sysout', label: 'Twitter' },
-  { icon: Linkedin, url: 'https://www.linkedin.com/company/sysout', label: 'LinkedIn' },
-  { icon: Github, url: 'https://github.com/sysout', label: 'GitHub' },
-  { icon: Instagram, url: 'https://www.instagram.com/sysout', label: 'Instagram' },
+  { icon: Facebook, url: 'https://www.facebook.com/profile.php?id=61593868623481&mibextid=wwXIfr', label: 'Facebook' },
+  { icon: Linkedin, url: 'https://www.linkedin.com/company/sysout-tech', label: 'LinkedIn' },
+  { icon: Github, url: 'https://github.com/youssofelmneesy-dotcom?tab=repositories', label: 'GitHub' },
+  { icon: Instagram, url: 'https://www.instagram.com/sysout_eg?igsi=OWFxMjFkMWhicnd1', label: 'Instagram' },
 ];
  
 const footerLinks = [
@@ -135,3 +134,4 @@ export default function Footer() {
     </footer>
   );
 }
+

@@ -4,7 +4,7 @@ import About from '../components/About';
 import Values from '../components/Values';
 import Team from '../components/Team';
 import Services from '../components/Services';
-import Portfolio from '../components/Portfolio';
+// import Portfolio from '../components/Portfolio';
 import Clients from '../components/Clients';
 import Blog from '../components/Blog';
 import Contact from '../components/Contact';
@@ -70,7 +70,7 @@ export default function MainSite() {
         <Values />
         <Team />
         <Services />
-        <Portfolio />
+        {/* <Portfolio /> */}
         <Clients />
         <Blog />
         <Contact />

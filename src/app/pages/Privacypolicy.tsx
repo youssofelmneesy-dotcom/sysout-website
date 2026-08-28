@@ -66,7 +66,7 @@ export default function PrivacyPolicy() {
             </h2>
             <p>
               If you have any questions about this Privacy Policy, please contact us at
-              youssofelmneesy@gmail.com.
+              sysout.eg@gmail.com.
             </p>
           </section>
         </div>
@@ -74,4 +74,3 @@ export default function PrivacyPolicy() {
     </div>
   );
 }
- 

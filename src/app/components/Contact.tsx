@@ -51,11 +51,11 @@ export default function Contact() {
                     Email
                   </p>
                   <a
-                    href="mailto:youssofelmneesy@gmail.com"
+                    href="mailto:sysout.eg@gmail.com"
                     className="text-white hover:text-purple-300 transition-colors duration-300"
                     style={{ fontFamily: 'Rajdhani, sans-serif' }}
                   >
-                    youssofelmneesy@gmail.com
+                    sysout.eg@gmail.com
                   </a>
                 </div>
               </div>
@@ -113,7 +113,7 @@ export default function Contact() {
               </span>
             </motion.a>
           </motion.div>
- 
+
           {/* Send Message action (form removed by request) */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
@@ -135,7 +135,7 @@ export default function Contact() {
               Click below to send us an email directly and we'll get back to you as soon as possible.
             </p>
             <motion.a
-              href="mailto:youssofelmneesy@gmail.com"
+              href="mailto:sysout.eg@gmail.com"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="w-full max-w-xs py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl flex items-center justify-center gap-2 hover:from-purple-500 hover:to-blue-500 transition-all duration-300"

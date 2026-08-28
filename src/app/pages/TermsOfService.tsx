@@ -76,7 +76,7 @@ export default function TermsOfService() {
               5. Contact Us
             </h2>
             <p>
-              For any questions about these Terms, please contact us at youssofelmneesy@gmail.com.
+              For any questions about these Terms, please contact us at sysout.eg@gmail.com.
             </p>
           </section>
         </div>
@@ -84,4 +84,3 @@ export default function TermsOfService() {
     </div>
   );
 }
- 
