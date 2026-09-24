@@ -1,123 +1,125 @@
-import { motion } from 'motion/react';
-import { Sparkles, Zap } from 'lucide-react';
+import { motion } from "motion/react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
+import type { Language } from "../pages/MainSite";
 
-export default function Hero() {
+interface HeroProps {
+  language: Language;
+}
+
+export default function Hero({ language }: HeroProps) {
+  const ar = language === "ar";
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-black via-purple-950 to-blue-950">
-        <div className="absolute inset-0 opacity-50">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-purple-600 rounded-full blur-3xl opacity-30 animate-pulse" />
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600 rounded-full blur-3xl opacity-30 animate-pulse" style={{ animationDelay: '1s' }} />
-        </div>
+    <section className="relative flex min-h-[calc(100vh-6rem)] items-center">
+      {/* Background */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-cyan-400/[0.035] blur-[140px]" />
+
+        <div
+          className="absolute inset-0 opacity-[0.035]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.7) 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+        />
       </div>
 
-      {/* Grid pattern overlay */}
-      <div 
-        className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: 'linear-gradient(rgba(147, 51, 234, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(147, 51, 234, 0.3) 1px, transparent 1px)',
-          backgroundSize: '50px 50px'
-        }}
-      />
-
-      <div className="relative z-10 container mx-auto px-6 py-20 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
+      <div className="relative mx-auto w-full max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <div className="max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/20 border border-purple-500/30 rounded-full mb-8"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55"
           >
-            <Sparkles className="w-4 h-4 text-purple-400" />
-            <span className="text-purple-300" style={{ fontFamily: 'Rajdhani, sans-serif' }}>
-              Next-Generation Technology
-            </span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#8defff] shadow-[0_0_12px_#8defff]" />
+            {ar ? "نمو الأعمال × التكنولوجيا" : "Business Growth × Technology"}
           </motion.div>
 
-          <h1 
-            className="text-6xl md:text-8xl lg:text-9xl mb-6 text-white"
-            style={{ 
-              fontFamily: 'Orbitron, sans-serif',
-              textShadow: '0 0 40px rgba(147, 51, 234, 0.5)'
-            }}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.08 }}
+            className="max-w-4xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] text-white sm:text-6xl lg:text-8xl"
           >
-            We Build Digital
-            <br />
-            <span 
-              className="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent"
-              style={{ 
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent'
-              }}
-            >
-              Empires
-            </span>
-          </h1>
+            {ar ? (
+              <>
+                نبني التكنولوجيا
+                <br />
+                <span className="bg-gradient-to-r from-white via-[#b9f5ff] to-[#72dbea] bg-clip-text text-transparent">
+                  حول طريقة نمو عملك.
+                </span>
+              </>
+            ) : (
+              <>
+                Technology built
+                <br />
+                <span className="bg-gradient-to-r from-white via-[#b9f5ff] to-[#72dbea] bg-clip-text text-transparent">
+                  around your growth.
+                </span>
+              </>
+            )}
+          </motion.h1>
 
-          <p 
-            className="text-xl md:text-2xl text-purple-200 mb-12 max-w-3xl mx-auto"
-            style={{ fontFamily: 'Rajdhani, sans-serif' }}
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.18 }}
+            className="mt-8 max-w-2xl text-base leading-8 text-white/55 sm:text-lg"
           >
-            From Ideas to Reality – SYSOUT ...
-            SYS inside, OUT behind  📤
-          </p>
+            {ar
+              ? "SYS OUT شريك في نمو الأعمال والتكنولوجيا. نبدأ من المشكلة الحقيقية، ثم نبني البرمجيات والبيانات والـAI والأنظمة الرقمية التي تحقق نتيجة واضحة."
+              : "SYS OUT is a Business Growth & Technology Partner. We start with the real problem, then build the software, data, AI, and digital systems needed to create a clear outcome."}
+          </motion.p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl overflow-hidden transition-all duration-300"
-              onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.28 }}
+            className="mt-10 flex flex-col gap-3 sm:flex-row"
+          >
+            <a
+              href="#services"
+              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-semibold text-[#05070b] transition hover:bg-[#c9f8ff]"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-blue-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <span className="relative z-10 flex items-center gap-2" style={{ fontFamily: 'Rajdhani, sans-serif' }}>
-                Explore Services
-                <Zap className="w-5 h-5" />
-              </span>
-            </motion.button>
+              {ar ? "اكتشف ما نقدمه" : "Explore What We Do"}
+              <ArrowUpRight
+                size={16}
+                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
 
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="group relative px-8 py-4 bg-transparent border-2 border-purple-500 text-white rounded-xl overflow-hidden transition-all duration-300"
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            <a
+              href="#contact"
+              className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-sm font-semibold text-white transition hover:border-[#8defff]/30 hover:bg-[#8defff]/5"
             >
-              <div className="absolute inset-0 bg-purple-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
-              <span className="relative z-10" style={{ fontFamily: 'Rajdhani, sans-serif' }}>
-                Get Started
-              </span>
-            </motion.button>
-          </div>
-        </motion.div>
+              {ar ? "احكِ لنا عن مشكلتك" : "Tell Us Your Problem"}
+            </a>
+          </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.div
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.7 }}
+            className="mt-16 flex items-center gap-4 text-[10px] font-semibold uppercase tracking-[0.25em] text-white/25"
+          >
+            <span className="h-px w-10 bg-white/15" />
+            SYS inside. OUT behind.
+          </motion.div>
+        </div>
+
+        <motion.a
+          href="#about"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
+          transition={{ duration: 1, delay: 1 }}
+          className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-white/25 md:flex"
         >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="w-6 h-10 border-2 border-purple-500 rounded-full flex items-start justify-center p-2"
-          >
-            <motion.div
-              animate={{ y: [0, 16, 0] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-              className="w-1 h-2 bg-purple-500 rounded-full"
-            />
-          </motion.div>
-        </motion.div>
+          <ChevronDown size={14} />
+          {ar ? "اكتشف" : "Discover"}
+        </motion.a>
       </div>
     </section>
   );
 }
-
-
-

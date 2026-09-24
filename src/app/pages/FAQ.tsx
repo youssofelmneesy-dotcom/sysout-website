@@ -1,75 +1,101 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
- 
-// ✏️ عدّل الأسئلة والإجابات دي براحتك، دي بس محتوى مبدئي
+
 const faqs = [
   {
-    question: 'What services does SysOut offer?',
-    answer: 'We offer web development, mobile app development, AI solutions, cybersecurity, blockchain, UI/UX design, data analysis, and digital marketing.',
+    question: 'What does SYS OUT actually do?',
+    answer:
+      'We help businesses solve operational and digital problems through software, websites, data, AI, automation, cybersecurity, and other technology solutions where they make sense.',
   },
   {
-    question: 'How long does a typical project take?',
-    answer: 'It depends on the scope, but most websites take 2-4 weeks and full applications take 4-8 weeks. We give you a clear timeline before we start.',
+    question: 'Do you only build websites?',
+    answer:
+      'No. Websites are one part of what we do. We also work across backend systems, software, data, AI, automation, cybersecurity, and other digital solutions.',
   },
   {
-    question: 'Do you offer support after delivery?',
-    answer: 'Yes, we provide post-launch support and maintenance packages to keep your product running smoothly.',
+    question: 'How do you start a project?',
+    answer:
+      'We start by understanding the business problem, the desired outcome, the current situation, and the constraints. From there, we define the appropriate solution and scope.',
   },
   {
-    question: 'How can I request a quote?',
-    answer: 'Reach out to us via email, phone, or WhatsApp on the Contact section of our homepage, and we\'ll get back to you as soon as possible.',
+    question: 'Do you work with existing systems?',
+    answer:
+      'Yes. Depending on the situation, we can improve an existing website or system, connect tools, introduce automation, analyze data, or build new components around an existing setup.',
+  },
+  {
+    question: 'How much does a project cost?',
+    answer:
+      'There is no single fixed price because scope and requirements vary. After understanding the problem and expected outcome, we can define the scope and provide a suitable proposal.',
+  },
+  {
+    question: 'Do you provide support after delivery?',
+    answer:
+      'Support and maintenance can be discussed depending on the project, system, and ongoing business requirements.',
   },
 ];
- 
+
 export default function FAQ() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="container mx-auto px-6 py-16 max-w-4xl">
+    <main className="min-h-screen bg-[#050608] px-6 py-24 text-white">
+      <div className="mx-auto max-w-4xl">
         <Link
-          to="/home"
-          className="inline-flex items-center gap-2 text-purple-300 hover:text-purple-100 transition-colors duration-300 mb-10"
+          to="/"
+          className="inline-flex items-center gap-2 text-sm text-white/40 transition-colors hover:text-cyan-300"
           style={{ fontFamily: 'Rajdhani, sans-serif' }}
         >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Home
+          <ArrowLeft className="h-4 w-4" />
+          Back to SYS OUT
         </Link>
- 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl mb-12 text-white"
-          style={{ fontFamily: 'Orbitron, sans-serif' }}
+          className="mt-16"
         >
-          Frequently Asked <span className="text-purple-400">Questions</span>
-        </motion.h1>
- 
-        <div className="space-y-6">
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={faq.question}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-purple-900/20 border border-purple-500/30 rounded-xl p-6"
-            >
-              <h3
-                className="text-xl mb-2 text-white"
-                style={{ fontFamily: 'Orbitron, sans-serif' }}
+          <p
+            className="mb-4 text-xs uppercase tracking-[0.3em] text-cyan-400/80"
+            style={{ fontFamily: 'Rajdhani, sans-serif' }}
+          >
+            Support
+          </p>
+
+          <h1
+            className="text-4xl md:text-6xl"
+            style={{ fontFamily: 'Orbitron, sans-serif' }}
+          >
+            Frequently Asked
+            <span className="text-cyan-400"> Questions</span>
+          </h1>
+
+          <div className="mt-14 space-y-4">
+            {faqs.map((faq, index) => (
+              <motion.article
+                key={faq.question}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.05 }}
+                className="rounded-2xl border border-white/10 bg-white/[0.02] p-7"
               >
-                {faq.question}
-              </h3>
-              <p
-                className="text-purple-200"
-                style={{ fontFamily: 'Rajdhani, sans-serif' }}
-              >
-                {faq.answer}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+                <h2
+                  className="text-lg text-white"
+                  style={{ fontFamily: 'Orbitron, sans-serif' }}
+                >
+                  {faq.question}
+                </h2>
+
+                <p
+                  className="mt-4 leading-7 text-white/40"
+                  style={{ fontFamily: 'Rajdhani, sans-serif' }}
+                >
+                  {faq.answer}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </motion.div>
       </div>
-    </div>
+    </main>
   );
 }
+

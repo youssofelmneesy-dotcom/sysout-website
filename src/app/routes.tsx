@@ -1,29 +1,28 @@
-import { createBrowserRouter } from "react-router";
-
-import MainSite from "./pages/MainSite";
-import FAQ from "./pages/FAQ.tsx";
-import PrivacyPolicy from "./pages/Privacypolicy.tsx";
-import TermsOfService from "./pages/TermsOfService.tsx";
+import { createBrowserRouter } from 'react-router';
+import MainSite from './pages/MainSite';
+import FAQ from './pages/FAQ';
+import PrivacyPolicy from './pages/Privacypolicy';
+import TermsOfService from './pages/TermsOfService';
 
 export const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     Component: MainSite,
   },
   {
-    path: "/home",
+    path: '/home',
     Component: MainSite,
   },
   {
-    path: "/faq",
+    path: '/faq',
     Component: FAQ,
   },
   {
-    path: "/privacy-policy",
+    path: '/privacy-policy',
     Component: PrivacyPolicy,
   },
   {
-    path: "/terms-of-service",
+    path: '/terms-of-service',
     Component: TermsOfService,
   },
 ]);

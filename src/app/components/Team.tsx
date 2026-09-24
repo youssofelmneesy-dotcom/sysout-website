@@ -1,89 +1,102 @@
-import { motion } from 'motion/react';
-import { useInView } from 'motion/react';
-import { useRef } from 'react';
-import { ExternalLink } from 'lucide-react';
+import { motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import type { Language } from "../pages/MainSite";
 
- 
 const team = [
   {
-    name: "Eng/ Youssof Elfaidy",
-    portfolio: "https://youssof-elfaidy-portfolio.vercel.app/",
+    name: "Youssof Elfaidy",
+    role: {
+      en: "Founder & CEO · Technology",
+      ar: "المؤسس والرئيس التنفيذي · التكنولوجيا",
+    },
     image: "/photos/youssof.jpg",
+    portfolio: "https://youssofelmneesy.vercel.app/",
   },
   {
-    name: "Eng/ Adham Haiba",
-    portfolio: "https://adham1611.github.io/Professional-Portfolio-Website/",
+    name: "Adham Haiba",
+    role: {
+      en: "Data Engineering · Data Science & Analytics",
+      ar: "هندسة البيانات · علم وتحليل البيانات",
+    },
     image: "/photos/adham.png",
+    portfolio: "https://adhamhaiba.vercel.app/",
+  },
+  {
+    name: "Ziad Amen",
+    role: {
+      en: "Growth & Marketing",
+      ar: "النمو والتسويق",
+    },
+    image: "/photos/ziad.jpg",
+    portfolio: "https://ziadamen.vercel.app/",
   },
 ];
- 
-export default function Team() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
- 
+
+export default function Team({ language }: { language: Language }) {
+  const ar = language === "ar";
+
   return (
-    <section id="team" ref={ref} className="relative py-24 bg-black">
-      <div className="container mx-auto px-6">
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl text-center mb-16 text-white"
-          style={{ fontFamily: 'Orbitron, sans-serif' }}
-        >
-          Our <span className="text-purple-400">Team</span>
-        </motion.h2>
- 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+    <section id="team" className="border-t border-white/[0.06] bg-white/[0.015]">
+      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-32">
+        <div className="max-w-2xl">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#8defff]/60">
+            {ar ? "الفريق" : "The Team"}
+          </p>
+
+          <h2 className="mt-4 text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
+            {ar ? "الناس وراء SYS OUT." : "The people behind SYS OUT."}
+          </h2>
+
+          <p className="mt-6 leading-7 text-white/45">
+            {ar
+              ? "فريق صغير الآن، لكن كل دور له مسؤولية واضحة في بناء الشركة وما تقدمه."
+              : "A small team today, with clear ownership across technology, data, and growth."}
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
           {team.map((member, index) => (
             <motion.a
               key={member.name}
               href={member.portfolio}
               target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              whileHover={{ y: -10 }}
-              className="group relative bg-gradient-to-br from-purple-900/20 to-blue-900/20 border border-purple-500/30 rounded-2xl overflow-hidden"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.08 }}
+              className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070a10] transition duration-500 hover:-translate-y-1 hover:border-[#8defff]/20"
             >
-              {/* Image */}
-              <div className="relative h-80 overflow-hidden">
+              {/* IMPORTANT:
+                  No gray overlay.
+                  Image stays natural.
+              */}
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#0b0f15]">
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="h-full w-full object-cover object-center transition duration-700 ease-out group-hover:scale-[1.025] group-hover:brightness-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
- 
-                {/* Overlay on hover */}
-                <div className="absolute inset-0 bg-purple-600/0 group-hover:bg-purple-600/20 transition-colors duration-300 flex items-center justify-center">
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileHover={{ opacity: 1, scale: 1 }}
-                    className="flex items-center gap-2 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  >
-                    <span style={{ fontFamily: 'Rajdhani, sans-serif' }} className="text-xl">
-                      View Portfolio
-                    </span>
-                    <ExternalLink className="w-5 h-5" />
-                  </motion.div>
+
+                {/* Very subtle bottom fade only for readability */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#070a10] via-[#070a10]/30 to-transparent opacity-70" />
+
+                <div className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/25 text-white/50 backdrop-blur-md transition group-hover:border-[#8defff]/30 group-hover:text-[#8defff]">
+                  <ArrowUpRight
+                    size={15}
+                    className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
                 </div>
               </div>
- 
-              {/* Name */}
+
               <div className="p-6">
-                <h3
-                  className="text-2xl text-white text-center"
-                  style={{ fontFamily: 'Orbitron, sans-serif' }}
-                >
+                <h3 className="text-lg font-semibold tracking-[-0.02em] text-white">
                   {member.name}
                 </h3>
-              </div>
- 
-              {/* Glow effect */}
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                <div className="absolute inset-0 bg-purple-500/10 blur-xl" />
+
+                <p className="mt-2 text-sm leading-5 text-white/40">
+                  {ar ? member.role.ar : member.role.en}
+                </p>
               </div>
             </motion.a>
           ))}
@@ -92,6 +105,4 @@ export default function Team() {
     </section>
   );
 }
-
-
 

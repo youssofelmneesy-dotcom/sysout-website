@@ -1,86 +1,93 @@
-import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
- 
+
 export default function TermsOfService() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="container mx-auto px-6 py-16 max-w-4xl">
+    <main className="min-h-screen bg-[#050608] px-6 py-24 text-white">
+      <div className="mx-auto max-w-4xl">
         <Link
-          to="/home"
-          className="inline-flex items-center gap-2 text-purple-300 hover:text-purple-100 transition-colors duration-300 mb-10"
+          to="/"
+          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-cyan-300"
           style={{ fontFamily: 'Rajdhani, sans-serif' }}
         >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Home
+          <ArrowLeft className="h-4 w-4" />
+          Back to SYS OUT
         </Link>
- 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl mb-10 text-white"
-          style={{ fontFamily: 'Orbitron, sans-serif' }}
-        >
-          Terms of <span className="text-purple-400">Service</span>
-        </motion.h1>
- 
-        {/* ✏️ ده محتوى مبدئي، عدّله ليعكس الشروط الفعلية بتاعة SysOut */}
-        <div
-          className="space-y-8 text-purple-200 leading-relaxed"
-          style={{ fontFamily: 'Rajdhani, sans-serif' }}
-        >
-          <section>
-            <h2 className="text-2xl text-white mb-3" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              1. Acceptance of Terms
-            </h2>
-            <p>
-              By using our website and services, you agree to be bound by these Terms of Service.
-              If you do not agree, please do not use our services.
-            </p>
-          </section>
- 
-          <section>
-            <h2 className="text-2xl text-white mb-3" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              2. Our Services
-            </h2>
-            <p>
-              SysOut provides web development, mobile app development, AI, cybersecurity, blockchain,
-              and digital marketing services. Project scope, pricing, and timelines will be agreed
-              upon separately for each engagement.
-            </p>
-          </section>
- 
-          <section>
-            <h2 className="text-2xl text-white mb-3" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              3. Intellectual Property
-            </h2>
-            <p>
-              All content on this website, including logos, text, and graphics, is the property of
-              SysOut unless otherwise stated.
-            </p>
-          </section>
- 
-          <section>
-            <h2 className="text-2xl text-white mb-3" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              4. Limitation of Liability
-            </h2>
-            <p>
-              SysOut is not liable for any indirect or consequential damages arising from the use
-              of our website or services.
-            </p>
-          </section>
- 
-          <section>
-            <h2 className="text-2xl text-white mb-3" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              5. Contact Us
-            </h2>
-            <p>
-              For any questions about these Terms, please contact us at sysout.eg@gmail.com.
-            </p>
-          </section>
-        </div>
+
+        <article className="mt-16">
+          <p
+            className="mb-4 text-xs uppercase tracking-[0.3em] text-cyan-400/80"
+            style={{ fontFamily: 'Rajdhani, sans-serif' }}
+          >
+            Legal
+          </p>
+
+          <h1
+            className="text-4xl md:text-6xl"
+            style={{ fontFamily: 'Orbitron, sans-serif' }}
+          >
+            Terms of <span className="text-cyan-400">Service</span>
+          </h1>
+
+          <div
+            className="mt-12 space-y-10 leading-8 text-white/45"
+            style={{ fontFamily: 'Rajdhani, sans-serif' }}
+          >
+            <section>
+              <h2 className="text-xl text-white">1. Services</h2>
+              <p className="mt-3">
+                SYS OUT provides technology and digital services according to
+                the scope agreed with each client. Services may include
+                software development, websites, data, AI, automation,
+                cybersecurity, design, and related digital solutions.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl text-white">2. Project scope</h2>
+              <p className="mt-3">
+                Project scope, deliverables, timelines, pricing, payment
+                terms, responsibilities, and other commercial conditions are
+                agreed separately for each project.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl text-white">3. Client responsibilities</h2>
+              <p className="mt-3">
+                Clients are responsible for providing accurate information,
+                required access, approvals, content, and other materials
+                reasonably necessary for the agreed work.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl text-white">4. Intellectual property</h2>
+              <p className="mt-3">
+                Ownership and licensing of project deliverables are determined
+                by the applicable project agreement. Third-party libraries,
+                services, assets, and technologies remain subject to their
+                respective licenses and terms.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl text-white">5. Contact</h2>
+              <p className="mt-3">
+                Questions regarding these terms can be sent to{' '}
+                <a
+                  href="mailto:sysout.eg@gmail.com"
+                  className="text-cyan-300 hover:text-cyan-200"
+                >
+                  sysout.eg@gmail.com
+                </a>
+                .
+              </p>
+            </section>
+          </div>
+        </article>
       </div>
-    </div>
+    </main>
   );
 }
+

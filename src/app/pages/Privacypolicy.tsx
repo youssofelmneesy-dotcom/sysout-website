@@ -1,76 +1,91 @@
-import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
- 
+
 export default function PrivacyPolicy() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="container mx-auto px-6 py-16 max-w-4xl">
+    <main className="min-h-screen bg-[#050608] px-6 py-24 text-white">
+      <div className="mx-auto max-w-4xl">
         <Link
-          to="/home"
-          className="inline-flex items-center gap-2 text-purple-300 hover:text-purple-100 transition-colors duration-300 mb-10"
+          to="/"
+          className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-cyan-300"
           style={{ fontFamily: 'Rajdhani, sans-serif' }}
         >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Home
+          <ArrowLeft className="h-4 w-4" />
+          Back to SYS OUT
         </Link>
- 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl mb-10 text-white"
-          style={{ fontFamily: 'Orbitron, sans-serif' }}
-        >
-          Privacy <span className="text-purple-400">Policy</span>
-        </motion.h1>
- 
-        {/* ✏️ ده محتوى مبدئي، عدّله ليعكس السياسة الفعلية بتاعة SysOut */}
-        <div
-          className="space-y-8 text-purple-200 leading-relaxed"
-          style={{ fontFamily: 'Rajdhani, sans-serif' }}
-        >
-          <section>
-            <h2 className="text-2xl text-white mb-3" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              1. Information We Collect
-            </h2>
-            <p>
-              We may collect information you provide directly to us, such as your name, email address,
-              and phone number when you contact us through our website or WhatsApp.
-            </p>
-          </section>
- 
-          <section>
-            <h2 className="text-2xl text-white mb-3" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              2. How We Use Your Information
-            </h2>
-            <p>
-              We use the information we collect to respond to your inquiries, provide our services,
-              and improve our website experience. We do not sell your personal data to third parties.
-            </p>
-          </section>
- 
-          <section>
-            <h2 className="text-2xl text-white mb-3" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              3. Data Security
-            </h2>
-            <p>
-              We take reasonable measures to protect your information from unauthorized access,
-              alteration, disclosure, or destruction.
-            </p>
-          </section>
- 
-          <section>
-            <h2 className="text-2xl text-white mb-3" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              4. Contact Us
-            </h2>
-            <p>
-              If you have any questions about this Privacy Policy, please contact us at
-              sysout.eg@gmail.com.
-            </p>
-          </section>
-        </div>
+
+        <article className="mt-16">
+          <p
+            className="mb-4 text-xs uppercase tracking-[0.3em] text-cyan-400/80"
+            style={{ fontFamily: 'Rajdhani, sans-serif' }}
+          >
+            Legal
+          </p>
+
+          <h1
+            className="text-4xl md:text-6xl"
+            style={{ fontFamily: 'Orbitron, sans-serif' }}
+          >
+            Privacy <span className="text-cyan-400">Policy</span>
+          </h1>
+
+          <div
+            className="mt-12 space-y-10 leading-8 text-white/45"
+            style={{ fontFamily: 'Rajdhani, sans-serif' }}
+          >
+            <section>
+              <h2 className="text-xl text-white">Information we collect</h2>
+              <p className="mt-3">
+                When you contact SYS OUT, we may receive information that you
+                choose to provide, such as your name, email address, phone
+                number, company information, and details about your project.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl text-white">How we use information</h2>
+              <p className="mt-3">
+                We use submitted information to communicate with you, understand
+                project requirements, provide requested services, and improve
+                our website and service experience.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl text-white">Data sharing</h2>
+              <p className="mt-3">
+                SYS OUT does not sell personal information. Information may be
+                shared with service providers only where necessary to operate
+                relevant services or fulfill legitimate business requirements.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl text-white">Security</h2>
+              <p className="mt-3">
+                We take reasonable measures to protect information handled
+                through our website and business communications. No internet
+                transmission can be guaranteed to be completely secure.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl text-white">Contact</h2>
+              <p className="mt-3">
+                For privacy-related questions, contact us at{' '}
+                <a
+                  href="mailto:sysout.eg@gmail.com"
+                  className="text-cyan-300 hover:text-cyan-200"
+                >
+                  sysout.eg@gmail.com
+                </a>
+                .
+              </p>
+            </section>
+          </div>
+        </article>
       </div>
-    </div>
+    </main>
   );
 }
+
