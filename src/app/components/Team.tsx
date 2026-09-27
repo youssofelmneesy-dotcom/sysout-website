@@ -10,7 +10,7 @@ const team = [
       ar: "المؤسس والرئيس التنفيذي · التكنولوجيا",
     },
     image: "/photos/youssof.jpg",
-    portfolio: "https://youssofelmneesy.vercel.app/",
+    portfolio: "https://youssof-elfaidy-portfolio.vercel.app/",
   },
   {
     name: "Adham Haiba",
@@ -19,7 +19,7 @@ const team = [
       ar: "هندسة البيانات · علم وتحليل البيانات",
     },
     image: "/photos/adham.png",
-    portfolio: "https://adhamhaiba.vercel.app/",
+    portfolio: "https://adham1611.github.io/Professional-Portfolio-Website/",
   },
   {
     name: "Ziad Amen",
@@ -28,9 +28,12 @@ const team = [
       ar: "النمو والتسويق",
     },
     image: "/photos/ziad.jpg",
-    portfolio: "https://ziadamen.vercel.app/",
+    portfolio: "https://ziad-portfolio-pink.vercel.app/",
   },
 ];
+
+
+
 
 export default function Team({ language }: { language: Language }) {
   const ar = language === "ar";
