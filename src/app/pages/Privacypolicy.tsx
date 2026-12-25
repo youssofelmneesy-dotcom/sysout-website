@@ -1,8 +1,11 @@
+import SEO from '../components/SEO';
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 
 export default function PrivacyPolicy() {
   return (
+    <>
+      <SEO title="Privacy Policy | SYS OUT" description="Read how SYS OUT handles information shared through our website and business communications." path="/privacy-policy" />
     <main className="min-h-screen bg-[#050608] px-6 py-24 text-white">
       <div className="mx-auto max-w-4xl">
         <Link
@@ -86,6 +89,7 @@ export default function PrivacyPolicy() {
         </article>
       </div>
     </main>
+    </>
   );
 }
 

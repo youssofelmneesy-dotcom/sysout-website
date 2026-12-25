@@ -1,3 +1,4 @@
+import SEO from '../components/SEO';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
@@ -37,6 +38,8 @@ const faqs = [
 
 export default function FAQ() {
   return (
+    <>
+      <SEO title="Frequently Asked Questions | SYS OUT" description="Answers about SYS OUT services, project process, software, data analytics, AI, automation and working with our team." path="/faq" />
     <main className="min-h-screen bg-[#050608] px-6 py-24 text-white">
       <div className="mx-auto max-w-4xl">
         <Link
@@ -96,6 +99,8 @@ export default function FAQ() {
         </motion.div>
       </div>
     </main>
+    </>
   );
 }
+
 

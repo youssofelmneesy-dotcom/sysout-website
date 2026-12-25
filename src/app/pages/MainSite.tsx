@@ -1,3 +1,4 @@
+import SEO from '../components/SEO';
 import { useEffect, useState } from "react";
 import Hero from "../components/Hero";
 import About from "../components/About";
@@ -59,7 +60,9 @@ export default function MainSite() {
   ];
 
   return (
-    <div
+    <>
+      <SEO title="SYS OUT | Business Growth & Technology Partner in Fayoum, Egypt" description="SYS OUT helps businesses in Fayoum and across Egypt solve real problems through software, websites, data analytics, AI, automation and digital systems." path="/" />
+      <div
       className="min-h-screen bg-[#05070b] text-white"
       dir={language === "ar" ? "rtl" : "ltr"}
     >
@@ -178,7 +181,8 @@ export default function MainSite() {
       </main>
 
       <Footer language={language} />
-    </div>
+      </div>
+    </>
   );
 }
 
@@ -251,3 +255,4 @@ function LanguageOption({
     </button>
   );
 }
+

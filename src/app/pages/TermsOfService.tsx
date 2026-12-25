@@ -1,8 +1,11 @@
+import SEO from '../components/SEO';  
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 
 export default function TermsOfService() {
   return (
+    <>
+      <SEO title="Terms of Service | SYS OUT" description="Review the terms that apply to SYS OUT website use and project engagements." path="/terms-of-service" />
     <main className="min-h-screen bg-[#050608] px-6 py-24 text-white">
       <div className="mx-auto max-w-4xl">
         <Link
@@ -88,6 +91,8 @@ export default function TermsOfService() {
         </article>
       </div>
     </main>
+    </>
   );
 }
+
 
