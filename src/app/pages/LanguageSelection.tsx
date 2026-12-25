@@ -17,14 +17,14 @@ export default function LanguageSelection() {
   return (
     <div className="relative w-full h-screen bg-gradient-to-br from-black via-purple-950 to-black overflow-hidden flex items-center justify-center">
       <ParticleBackground />
-      
+
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6 }}
         className="relative z-10 text-center"
       >
-        <h2 
+        <h2
           className="text-5xl md:text-6xl mb-12 text-white"
           style={{ fontFamily: 'Orbitron, sans-serif' }}
         >
@@ -45,7 +45,7 @@ export default function LanguageSelection() {
               <div className="absolute inset-0 bg-purple-500/20 blur-xl" />
             </div>
             <div className="relative z-10 h-full flex items-center justify-center">
-              <span 
+              <span
                 className="text-3xl text-white"
                 style={{ fontFamily: 'Orbitron, sans-serif' }}
               >
@@ -67,7 +67,7 @@ export default function LanguageSelection() {
               <div className="absolute inset-0 bg-purple-500/20 blur-xl" />
             </div>
             <div className="relative z-10 h-full flex items-center justify-center">
-              <span 
+              <span
                 className="text-3xl text-white"
                 style={{ fontFamily: 'Orbitron, sans-serif' }}
               >
@@ -80,4 +80,3 @@ export default function LanguageSelection() {
     </div>
   );
 }
-

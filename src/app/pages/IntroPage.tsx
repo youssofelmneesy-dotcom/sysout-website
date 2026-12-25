@@ -27,16 +27,16 @@ export default function IntroPage() {
   return (
     <div className="relative w-full h-screen bg-black overflow-hidden flex items-center justify-center">
       <ParticleBackground />
-      
+
       <div className="relative z-10 text-center">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
         >
-          <h1 
+          <h1
             className="text-8xl md:text-9xl font-bold mb-8"
-            style={{ 
+            style={{
               fontFamily: 'Orbitron, sans-serif',
               background: 'linear-gradient(135deg, #08185f 0%, #692daa 50%, #513dc1 100%)',
               WebkitBackgroundClip: 'text',
@@ -99,4 +99,3 @@ export default function IntroPage() {
     </div>
   );
 }
-

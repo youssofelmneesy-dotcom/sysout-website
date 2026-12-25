@@ -26,5 +26,3 @@ export const router = createBrowserRouter([
     Component: TermsOfService,
   },
 ]);
-
-

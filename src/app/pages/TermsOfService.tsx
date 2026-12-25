@@ -1,4 +1,4 @@
-import SEO from '../components/SEO';  
+import SEO from '../components/SEO';
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 
@@ -94,5 +94,3 @@ export default function TermsOfService() {
     </>
   );
 }
-
-

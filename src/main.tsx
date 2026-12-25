@@ -9,4 +9,3 @@ if (!rootElement) {
 }
 
 createRoot(rootElement).render(<App />);
-
